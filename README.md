@@ -141,3 +141,20 @@ python -m unittest discover -s tests -v
 - 本工具只监控**部署人拥有管理权或已取得明确授权**的本机数据源，数据仅本地留存。
 - 日志目录建议使用操作系统权限限制访问；是否适用网络日志留存义务、留存期限与个人信息保护要求，由部署单位结合主体身份、数据类型、内部制度与适用法律法规确定。
 - 本工具不构成合规认证，也不替代部署单位的法律、隐私与网络安全评估。
+
+---
+
+## English
+
+A Windows local connection-metadata monitor written with the Python 3 standard library only.
+
+At a fixed interval it reads connection metadata from a local data source authorized by the deployer - real destination IP:port, protocol, and cumulative upload/download bytes - validates it, and writes daily JSONL details, CSV summaries, text snapshots and event logs. Data stays on the local machine.
+
+Boundaries:
+
+- Never reads payloads, process names, accounts, rules, nodes, paths or domain guesses.
+- Only connects to loopback addresses; `localhost` is resolved and must resolve to `127.0.0.1`/`::1`.
+- Rejects invalid remote IPs instead of guessing; missing counters become `null`, never fake zeros.
+- Daily rotation, retention cleanup, size-capped `app.log`, single-instance guard and an optional logon scheduled task.
+
+Requires Windows 10/11 and Python 3.10+. Configure `api.url` (loopback only) and a real `api.secret`, then run `python traffic_logger.py`. Exit codes: 0 ok, 1 init/write failure, 2 config error.
